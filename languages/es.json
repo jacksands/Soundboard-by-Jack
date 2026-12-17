@@ -15,6 +15,14 @@
             "invalidSound": "no es un fichero de audio válido, saltando"
         },
         "settings": {
+            "theme": {
+                "name": "Tema de Color",
+                "hint": "Tema visual para la ventana de SoundBoard. Cada usuario puede elegir el suyo.",
+                "navy-sand": "Azul Marino y Arena (Oscuro)",
+                "coffee": "Café (Oscuro)",
+                "modern": "Modern (Oscuro)",
+                "default": "Clásico (Claro)"
+            },
             "directory": {
                 "name": "Directorio Personalizado de SoundBoard",
                 "hint": "Debería se un lugar con subdirectorios que contengan ficheros de audio. Puede consultar un ejemplo en modules/Soundboard-by-Jack/exampleAudio/"

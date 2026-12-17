@@ -1,3 +1,10 @@
+/* ============================================================
+   SoundBoard by Jack — soundboard.css
+   Variable system: --SoundBoard-* (Whetstone) + --SB-* (themes)
+   Themes: default (classic light), navy-sand, coffee
+   Applied via: html[data-sb-theme="navy-sand"] / html[data-sb-theme="coffee"]
+   ============================================================ */
+
 #soundboard-app {
   opacity: 1;
   transition: opacity 0.5s;
@@ -7,7 +14,11 @@
   opacity: 1 !important;
 }
 
+/* ============================================================
+   DEFAULT THEME VARIABLES
+   ============================================================ */
 :root {
+  /* ── Whetstone-controlled vars (original) ── */
   --SoundBoard-loop-bg-from: #01701c;
   --SoundBoard-loop-bg-to: #1b291e;
   --SoundBoard-loop-animation-time: 1s;
@@ -15,8 +26,8 @@
   --SoundBoard-loop-text-color: #fff;
   --SoundBoard-favorite-color: #feeb20;
   --SoundBoard-text-shadow: 0 0 2px #000;
-  --SoundBoard-more-button-active-color:#444444;
-  --SoundBoard-more-button-inactive-color:rgba(0, 0, 0, 0);
+  --SoundBoard-more-button-active-color: #444444;
+  --SoundBoard-more-button-inactive-color: rgba(0, 0, 0, 0);
   --SoundBoard-more-button-hover-color: #222222;
   --SoundBoard-extended-options-bg: rgba(100, 100, 120, 0.94);
   --SoundBoard-extended-options-icon-color: #fff;
@@ -24,33 +35,153 @@
   --SoundBoard-volume-text-color: #fff;
   --SoundBoard-toolbar-color: #444444;
   --SoundBoard-toolbar-btn-active-color: #01701c;
+
+  /* ── Extended theme variables (--SB-*) ── */
+
+  /* Window / Layout */
+  --SB-app-bg: transparent;
+  --SB-app-border: none;
+  --SB-content-bg: #e8e8e8;
+  --SB-window-title: inherit;
+  --SB-header-border: none;
+
+  /* Typography */
+  --SB-text-primary: #111111;
+  --SB-text-muted: #444444;
+  --SB-text-secondary: #333333;
+  --SB-link-text: #0066cc;
+  --SB-link-hover: #004499;
+
+  /* Sound buttons — normal */
+  --SB-btn-bg: #f5f5f5;
+  --SB-btn-border: #999999;
+  --SB-btn-text: #111111;
+  /* Sound buttons — hover */
+  --SB-btn-hover-bg: #dddddd;
+  --SB-btn-hover-text: #000000;
+  --SB-btn-hover-border: #777777;
+  /* Wildcard buttons */
+  --SB-btn-wc-bg: #ddeeff;
+  --SB-btn-wc-border: #6699cc;
+  --SB-btn-wc-text: #003366;
+  --SB-btn-wc-hover-bg: #c0d8f0;
+  --SB-btn-wc-hover-text: #001a33;
+  --SB-btn-wc-hover-border: #4477aa;
+
+  /* Loop active animation */
+  --SB-loop-anim-from: #8a6800;
+  --SB-loop-anim-mid: #c49a00;
+  --SB-loop-active-bg: #8a6800;
+  --SB-loop-active-text: #111111;
+
+  /* More button (three dots) */
+  --SB-more-bg: rgba(0, 0, 0, 0.12);
+  --SB-more-border: rgba(0, 0, 0, 0.15);
+  --SB-more-text: #555555;
+
+  /* Toolbar buttons */
+  --SB-toolbar-btn-text: #cccccc;
+  --SB-toolbar-btn-hover-text: #ffffff;
+  --SB-toolbar-btn-border: rgba(255, 255, 255, 0.1);
+
+  /* Stop All button */
+  --SB-stop-all-bg: #b71c1c;
+  --SB-stop-all-border: #8a1414;
+  --SB-stop-all-text: #ffffff;
+  --SB-stop-all-hover-bg: #8a1414;
+  --SB-stop-all-hover-border: #660e0e;
+
+  /* Stop individual button (small circle) */
+  --SB-stop-btn-bg: #c62828;
+  --SB-stop-btn-text: #ffffff;
+  --SB-stop-btn-hover-bg: #b71c1c;
+
+  /* Extended options overlay */
+  --SB-ext-border: transparent;
+
+  /* Playing pulse animation */
+  --SB-pulse-strong: rgba(198, 40, 40, 0.55);
+  --SB-pulse-faint: rgba(198, 40, 40, 0.20);
+
+  /* Category active icon */
+  --SB-cat-icon: #e53935;
+
+  /* Dark gradient (category collapse headers) */
+  --SB-dark-from: rgba(68, 68, 68, 1);
+  --SB-dark-mid: rgba(80, 80, 80, 1);
+
+  /* Scrollbar */
+  --SB-scroll-track: #e0e0e0;
+  --SB-scroll-thumb: #aaaaaa;
+  --SB-scroll-hover: #777777;
+
+  /* Inputs */
+  --SB-input-bg: #ffffff;
+  --SB-input-border: #aaaaaa;
+  --SB-input-text: #111111;
+  --SB-input-focus-border: #01701c;
+
+  /* Badge */
+  --SB-badge-bg: #555555;
+  --SB-badge-text: #ffffff;
+
+  /* List group items */
+  --SB-list-bg: #f5f5f5;
+  --SB-list-border: rgba(0, 0, 0, 0.15);
+  --SB-list-text: #111111;
+  --SB-list-hover-bg: #e8e8e8;
+  --SB-list-hover-text: #000000;
+
+  /* Loop menu dropdown */
+  --SB-loop-menu-bg: #ffffff;
+  --SB-loop-menu-border: #cccccc;
+  --SB-loop-menu-text: #212529;
+  --SB-loop-menu-hover-bg: #e8f4e8;
+  --SB-loop-menu-active-bg: #e8f4e8;
+  --SB-loop-menu-active-border: #01701c;
+  --SB-loop-menu-active-text: #01701c;
+  --SB-loop-input-bg: #ffffff;
+  --SB-loop-input-border: #aaaaaa;
+  --SB-loop-input-text: #111111;
+
+  /* Range slider */
+  --SB-range-accent: #01701c;
+
+  /* Warning */
+  --SB-warning-text: #ff0000;
 }
 
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
 @keyframes expand-options {
-  0% {
-    visibility: visible;
-    opacity: 0;
-  }
-
-  100% {
-    opacity: 1;
-  }
+  0%   { visibility: visible; opacity: 0; }
+  100% { opacity: 1; }
 }
 
 @keyframes looping-border {
-
-  from,
-  to {
-
-    background-color: #8a6800;
-  }
-
-  50% {
-
-    background-color: #c49a00;
-  }
+  from, to { background-color: var(--SB-loop-anim-from); }
+  50%       { background-color: var(--SB-loop-anim-mid); }
 }
 
+@keyframes sb-stop-fadein {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sb-playing-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--SB-pulse-strong) !important; }
+  50%       { box-shadow: 0 0 0 4px var(--SB-pulse-faint)  !important; }
+}
+
+@keyframes sb-cat-icon-pulse {
+  0%, 100% { opacity: 0.9; }
+  50%       { opacity: 0.35; }
+}
+
+/* ============================================================
+   LAYOUT & STRUCTURE
+   ============================================================ */
 button.open-soundboard {
   flex-shrink: 1 !important;
   flex: unset !important;
@@ -63,33 +194,39 @@ button.open-soundboard {
   min-height: 300px;
   padding: 0 !important;
   border-radius: 10px !important;
+  background: var(--SB-app-bg) !important;
+  border: var(--SB-app-border) !important;
 }
 
 #soundboard-app .window-header {
   background: var(--SoundBoard-toolbar-color);
   border-radius: 10px 10px 0 0;
-  border-bottom: none;
+  border-bottom: var(--SB-header-border);
 }
 
-/* --- Fundo cinza claro e texto preto no conteúdo --- */
+#soundboard-app .window-title {
+  color: var(--SB-window-title);
+}
+
 #soundboard-app .window-content {
-  margin-bottom: 30px; /* volume-container */
-  margin-top: 25px;    /* toolbar */
-  background: #e8e8e8;
+  margin-bottom: 30px;
+  margin-top: 25px;
+  background: var(--SB-content-bg);
 }
 
 .soundboard-container {
   margin: 0 20px 20px 20px;
   text-align: center;
-  color: #111111;
+  color: var(--SB-text-primary);
 }
 
 #soundboard-app h2 {
   cursor: pointer;
   font-size: 1.5rem;
   padding-top: 10px;
-  color: #111111;
+  color: var(--SB-text-primary);
 }
+
 #soundboard-help-app h2 {
   cursor: pointer;
   font-size: 1.5rem;
@@ -97,59 +234,61 @@ button.open-soundboard {
 }
 
 #soundboard-app h3 {
-  color: #111111;
+  color: var(--SB-text-primary);
 }
 
 #soundboard-app .text-muted,
 #soundboard-app small.text-muted {
-  color: #444444 !important;
+  color: var(--SB-text-muted) !important;
 }
 
 #soundboard-app .notes {
   margin-top: 10px;
   margin-bottom: 10px;
-  color: #333333;
+  color: var(--SB-text-secondary);
 }
 
-/* --- Botões de som --- */
+/* ============================================================
+   SOUND BUTTONS
+   ============================================================ */
 #soundboard-app .btn {
   margin: 1px;
   white-space: initial;
   font-size: var(--SoundBoard-btn-text-size);
-  color: #111111;
-  /* Counteract Plutoniums css*/
+  color: var(--SB-btn-text);
 }
 
-/* btn-outline-dark: fundo branco/cinza claro, texto preto */
 #soundboard-app .btn.btn-outline-dark {
-  background-color: #f5f5f5 !important;
-  border-color: #999999 !important;
-  color: #111111 !important;
+  background-color: var(--SB-btn-bg) !important;
+  border-color: var(--SB-btn-border) !important;
+  color: var(--SB-btn-text) !important;
 }
+
 #soundboard-app .btn.btn-outline-dark:hover {
-  background-color: #dddddd !important;
-  color: #000000 !important;
+  background-color: var(--SB-btn-hover-bg) !important;
+  border-color: var(--SB-btn-hover-border) !important;
+  color: var(--SB-btn-hover-text) !important;
 }
 
-/* btn-outline-info (wildcard): mantém azulado mas mais suave */
 #soundboard-app .btn.btn-outline-info {
-  background-color: #ddeeff !important;
-  border-color: #6699cc !important;
-  color: #003366 !important;
-}
-#soundboard-app .btn.btn-outline-info:hover {
-  background-color: #c0d8f0 !important;
-  color: #001a33 !important;
+  background-color: var(--SB-btn-wc-bg) !important;
+  border-color: var(--SB-btn-wc-border) !important;
+  color: var(--SB-btn-wc-text) !important;
 }
 
-/* Loop ativo: fundo dourado pulsante, texto preto.
-   Requires both selectors for specificity over Bootstrap !important */
+#soundboard-app .btn.btn-outline-info:hover {
+  background-color: var(--SB-btn-wc-hover-bg) !important;
+  border-color: var(--SB-btn-wc-hover-border) !important;
+  color: var(--SB-btn-wc-hover-text) !important;
+}
+
+/* Loop active state */
 #soundboard-app .btn.loop-active,
 #soundboard-app .btn.btn-outline-dark.loop-active,
 #soundboard-app .btn.btn-outline-info.loop-active {
   animation: looping-border var(--SoundBoard-loop-animation-time) linear infinite !important;
-  background-color: #8a6800 !important;
-  color: #111111 !important;
+  background-color: var(--SB-loop-active-bg) !important;
+  color: var(--SB-loop-active-text) !important;
   text-shadow: none !important;
   border-color: var(--SoundBoard-favorite-color) !important;
 }
@@ -163,6 +302,9 @@ button.open-soundboard {
   margin: 0 25px;
 }
 
+/* ============================================================
+   PLAY / MORE BUTTONS
+   ============================================================ */
 #soundboard-app .sb-play-button {
   position: absolute;
   left: 0;
@@ -180,7 +322,7 @@ button.open-soundboard {
   outline: unset;
 }
 
-#soundboard-app .sb-play-button:hover~.sb-more-button {
+#soundboard-app .sb-play-button:hover ~ .sb-more-button {
   color: var(--SoundBoard-more-button-active-color);
 }
 
@@ -191,12 +333,12 @@ button.open-soundboard {
   top: 0;
   height: 100%;
   line-height: 0;
-  background: rgba(0,0,0,0.12) !important;
+  background: var(--SB-more-bg) !important;
   border: none;
-  border-left: 1px solid rgba(0,0,0,0.15);
+  border-left: 1px solid var(--SB-more-border);
   border-radius: 0 4px 4px 0;
   font-size: 13px;
-  color: #555555;
+  color: var(--SB-more-text);
   cursor: pointer;
 }
 
@@ -209,6 +351,9 @@ button.open-soundboard {
   outline: none;
 }
 
+/* ============================================================
+   EXTENDED OPTIONS
+   ============================================================ */
 #soundboard-app .sb-extended-option-container {
   position: absolute;
   left: 0;
@@ -219,7 +364,6 @@ button.open-soundboard {
   z-index: 20;
 }
 
-/* Loop panel floats below the options row — absolutely positioned so it does NOT stretch the sound button */
 #soundboard-app .sb-loop-panel {
   position: absolute;
   top: 100%;
@@ -231,6 +375,7 @@ button.open-soundboard {
 
 #soundboard-app .sb-extended-options {
   background: var(--SoundBoard-extended-options-bg);
+  border: 1px solid var(--SB-ext-border);
   position: absolute;
   top: 0;
   visibility: hidden;
@@ -252,35 +397,80 @@ button.open-soundboard {
   background: none;
   border: none;
   color: var(--SoundBoard-extended-options-icon-color);
-  text-shadow: var(--SoundBoard-text-shadow)
-}
-
-#soundboard-app .badge {
-  text-shadow: none;
+  text-shadow: var(--SoundBoard-text-shadow);
 }
 
 #soundboard-app .sb-extended-info-button:hover {
   box-shadow: none;
-  background: rgba(200, 200, 200, 0.5);
+  background: rgba(200, 200, 200, 0.15);
 }
 
 #soundboard-app .sb-extended-info-button:focus {
   outline: none;
 }
 
+#soundboard-app .sb-extended-info-button .loop-active {
+  color: var(--SoundBoard-loop-active-icon-color);
+}
+
+/* ============================================================
+   BADGE
+   ============================================================ */
+#soundboard-app .badge {
+  text-shadow: none;
+  background: var(--SB-badge-bg) !important;
+  color: var(--SB-badge-text) !important;
+}
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
 #soundboard-app #custom-time-input {
   margin-left: 20px;
   width: 30%;
+  background: var(--SB-input-bg) !important;
+  border: 1px solid var(--SB-input-border) !important;
+  color: var(--SB-input-text) !important;
+}
+
+#soundboard-app input[type="text"],
+#soundboard-app input[type="search"],
+#soundboard-app .form-control {
+  background: var(--SB-input-bg) !important;
+  border: 1px solid var(--SB-input-border) !important;
+  color: var(--SB-input-text) !important;
+  border-radius: 4px;
+  padding: 3px 6px;
+}
+
+#soundboard-app input[type="text"]::placeholder,
+#soundboard-app input[type="search"]::placeholder,
+#soundboard-app .form-control::placeholder {
+  color: var(--SB-text-muted) !important;
+  opacity: 1;
+}
+
+#soundboard-app input[type="text"]:focus,
+#soundboard-app input[type="search"]:focus,
+#soundboard-app .form-control:focus {
+  background: var(--SB-input-bg) !important;
+  border-color: var(--SB-input-focus-border) !important;
+  color: var(--SB-input-text) !important;
+  box-shadow: none;
+  outline: none;
 }
 
 #soundboard-app .custom-time-button {
   padding: 0;
 }
 
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
 #soundboard-app .row {
   width: initial;
   z-index: 1;
-  /* Counteract Plutoniums css*/
+  color: var(--SB-text-primary);
 }
 
 #soundboard-app .short {
@@ -290,17 +480,37 @@ button.open-soundboard {
 }
 
 #soundboard-app .dark {
-  background: linear-gradient(180deg, rgba(68, 68, 68, 1) 3%, rgba(80, 80, 80, 1) 49%, rgba(68, 68, 68, 1) 98%);
+  background: linear-gradient(
+    180deg,
+    var(--SB-dark-from) 3%,
+    var(--SB-dark-mid) 49%,
+    var(--SB-dark-from) 98%
+  );
 }
 
+/* ============================================================
+   STOP ALL BUTTON
+   ============================================================ */
 #soundboard-app #stop-all {
   line-height: normal;
   flex: 1 3;
   padding: 2px 8px;
   font-size: 12px;
   white-space: nowrap;
+  background: var(--SB-stop-all-bg) !important;
+  border: 1px solid var(--SB-stop-all-border) !important;
+  color: var(--SB-stop-all-text) !important;
+  border-radius: 4px;
 }
 
+#soundboard-app #stop-all:hover {
+  background: var(--SB-stop-all-hover-bg) !important;
+  border-color: var(--SB-stop-all-hover-border) !important;
+}
+
+/* ============================================================
+   VOLUME CONTAINER (footer)
+   ============================================================ */
 #soundboard-app #volume-container {
   position: absolute;
   bottom: 0;
@@ -317,7 +527,6 @@ button.open-soundboard {
   box-sizing: border-box;
 }
 
-/* Badge de sons do jogador — fica no centro do rodapé, cresce para preencher */
 #soundboard-app #sb-player-sounds-bar {
   flex: 1 1 0;
   min-width: 0;
@@ -339,8 +548,12 @@ button.open-soundboard {
 
 #soundboard-app #volumeRange {
   flex: 0 0 90px;
+  accent-color: var(--SB-range-accent);
 }
 
+/* ============================================================
+   TOOLBAR (top bar below header)
+   ============================================================ */
 #soundboard-app #toolbar {
   position: absolute;
   width: 100%;
@@ -354,6 +567,13 @@ button.open-soundboard {
 #soundboard-app .toolbar-btn {
   line-height: 0;
   width: initial;
+  color: var(--SB-toolbar-btn-text) !important;
+  border: 1px solid var(--SB-toolbar-btn-border) !important;
+  background: transparent !important;
+}
+
+#soundboard-app .toolbar-btn:hover {
+  color: var(--SB-toolbar-btn-hover-text) !important;
 }
 
 #soundboard-app .toolbar-btn:focus {
@@ -363,6 +583,8 @@ button.open-soundboard {
 
 #soundboard-app .toolbar-btn.active {
   background: var(--SoundBoard-toolbar-btn-active-color) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
 }
 
 #soundboard-app .toolbar-btn * {
@@ -373,16 +595,13 @@ button.open-soundboard {
   padding: 5px 16px;
 }
 
-#soundboard-app #volume-text {
-  margin: 0 10px;
-  color: var(--SoundBoard-volume-text-color);
-  align-self: center;
-  text-shadow: var(--SoundBoard-text-shadow)
+/* ============================================================
+   FAVORITES & MISC
+   ============================================================ */
+#soundboard-app i.fas.fa-star {
+  color: var(--SoundBoard-favorite-color);
 }
 
-#soundboard-app i.fas.fa-star {
-  color: var(--SoundBoard-favorite-color)
-}
 #soundboard-help-app i.fas.fa-star {
   color: var(--SoundBoard-favorite-color);
   text-shadow: var(--SoundBoard-text-shadow);
@@ -392,24 +611,60 @@ button.open-soundboard {
   display: none;
 }
 
-#soundboard-app .sb-extended-info-button .loop-active {
-  color: var(--SoundBoard-loop-active-icon-color)
-}
-
 #soundboard-app .window-resizable-handle {
   z-index: 2;
   border-radius: 4px 0 5px 0;
 }
 
 #soundboard-app .sb-warning {
-  color: #ff0000 !important;
+  color: var(--SB-warning-text) !important;
   text-decoration: underline !important;
 }
 
+/* ============================================================
+   LINKS
+   ============================================================ */
+#soundboard-app .btn-link {
+  color: var(--SB-link-text) !important;
+}
+
+#soundboard-app .btn-link:hover {
+  color: var(--SB-link-hover) !important;
+}
+
+/* ============================================================
+   LIST GROUP
+   ============================================================ */
+#soundboard-app .list-group-item {
+  background: var(--SB-list-bg) !important;
+  border-color: var(--SB-list-border) !important;
+  color: var(--SB-list-text) !important;
+}
+
+#soundboard-app .list-group-item:hover {
+  background: var(--SB-list-hover-bg) !important;
+  color: var(--SB-list-hover-text) !important;
+}
+
+/* ============================================================
+   HELP SECTION
+   ============================================================ */
 .soundboard-help {
   text-align: left;
 }
 
+.soundboard-help .sb-help-section-body,
+.soundboard-help .sb-help-section-body p,
+.soundboard-help .sb-help-section-body li,
+.soundboard-help .sb-help-section-body ul,
+.soundboard-help .sb-help-section-body ol {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* ============================================================
+   INDIVIDUAL VOLUME SLIDER
+   ============================================================ */
 .sb-individual-volume {
   position: absolute !important;
   left: 0 !important;
@@ -417,38 +672,56 @@ button.open-soundboard {
   margin: 0 !important;
   padding: 0 !important;
   bottom: -5px !important;
+  accent-color: var(--SB-range-accent) !important;
 }
 
 input[type=range].sb-individual-volume::-webkit-slider-thumb {
   border-radius: 15px;
 }
 
-/* Loop mode dropdown menu */
+/* ============================================================
+   LOOP MENU DROPDOWN
+   ============================================================ */
 .sb-loop-menu {
   min-width: 220px !important;
+  background: var(--SB-loop-menu-bg) !important;
+  border: 1px solid var(--SB-loop-menu-border) !important;
 }
+
 .sb-loop-menu .sb-loop-mode-btn {
   white-space: normal;
   text-align: left;
   line-height: 1.4;
   padding: 6px 10px;
+  color: var(--SB-loop-menu-text) !important;
 }
+
+.sb-loop-menu .sb-loop-mode-btn:hover {
+  background: var(--SB-loop-menu-hover-bg) !important;
+  color: var(--SB-loop-menu-text) !important;
+}
+
 .sb-loop-menu .sb-loop-mode-btn.active {
-  background: #e8f4e8;
-  border-left: 3px solid #01701c;
-  color: #01701c;
+  background: var(--SB-loop-menu-active-bg) !important;
+  border-left: 3px solid var(--SB-loop-menu-active-border) !important;
+  color: var(--SB-loop-menu-active-text) !important;
   font-weight: 700;
 }
+
 .sb-loop-menu .sb-loop-input {
   height: 22px;
   padding: 1px 4px;
   font-size: 12px;
-  border: 1px solid #aaa;
+  border: 1px solid var(--SB-loop-input-border) !important;
   border-radius: 3px;
   vertical-align: middle;
+  background: var(--SB-loop-input-bg) !important;
+  color: var(--SB-loop-input-text) !important;
 }
 
-/* Name truncation mode — limits button height to 1 line */
+/* ============================================================
+   BUTTON NAME TRUNCATION
+   ============================================================ */
 #soundboard-app .btn[uuid].sb-truncated {
   white-space: nowrap;
   overflow: hidden;
@@ -458,104 +731,531 @@ input[type=range].sb-individual-volume::-webkit-slider-thumb {
   display: block;
 }
 
-/* Native title tooltip appears fast — no CSS needed, browser handles it.
-   Force it to appear quickly via CSS (works in Chrome/Edge) */
 #soundboard-app .btn[uuid] {
   cursor: pointer;
 }
 
 /* ============================================================
-   STOP BUTTON INDIVIDUAL (aparece ao tocar)
+   STOP BUTTON (individual, small circle)
    ============================================================ */
-
-/* Sempre presente no DOM, invisível por default */
 #soundboard-app .sb-stop-button {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 18px;
-    height: 18px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: #c62828;
-    color: #fff;
-    font-size: 7px;
-    line-height: 1;
-    cursor: pointer;
-    /* oculto por padrão */
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 4; /* acima do sb-play-button (z-index implícito) e da área de clique */
-    box-shadow: 0 1px 4px rgba(0,0,0,0.6);
-    pointer-events: none; /* não rouba clique quando invisível */
-    transition: background 0.12s, transform 0.12s, box-shadow 0.12s;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--SB-stop-btn-bg);
+  color: var(--SB-stop-btn-text);
+  font-size: 7px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  transition: background 0.12s, transform 0.12s, box-shadow 0.12s;
 }
 
-/* Visível quando o container pai tem .sb-playing */
 #soundboard-app .btn[uuid].sb-playing .sb-stop-button {
-    display: flex;
-    pointer-events: auto;
-    animation: sb-stop-fadein 0.15s ease;
-}
-
-@keyframes sb-stop-fadein {
-    from { opacity: 0; transform: scale(0.6); }
-    to   { opacity: 1; transform: scale(1); }
+  display: flex;
+  pointer-events: auto;
+  animation: sb-stop-fadein 0.15s ease;
 }
 
 #soundboard-app .sb-stop-button:hover {
-    background: #b71c1c;
-    transform: scale(1.18);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+  background: var(--SB-stop-btn-hover-bg);
+  transform: scale(1.18);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 #soundboard-app .sb-stop-button:focus {
-    outline: none;
-}
-
-/* Indicador de "tocando": pulso sutil na borda do botão de som */
-#soundboard-app .btn[uuid].sb-playing {
-    box-shadow: 0 0 0 2px rgba(198,40,40,0.55) !important;
-    animation: sb-playing-pulse 2s infinite;
-}
-
-@keyframes sb-playing-pulse {
-    0%, 100% { box-shadow: 0 0 0 2px rgba(198,40,40,0.55) !important; }
-    50%       { box-shadow: 0 0 0 4px rgba(198,40,40,0.20) !important; }
-}
-
-/* Não conflitar com loop-active (que tem seu próprio visual) */
-#soundboard-app .btn[uuid].loop-active.sb-playing {
-    animation: none;
-    box-shadow: none !important;
-}
-
-/* Help section: all text inherits theme color, never gray */
-.soundboard-help .sb-help-section-body,
-.soundboard-help .sb-help-section-body p,
-.soundboard-help .sb-help-section-body li,
-.soundboard-help .sb-help-section-body ul,
-.soundboard-help .sb-help-section-body ol {
-    color: inherit;
-    font-size: inherit;
+  outline: none;
 }
 
 /* ============================================================
-   ÍCONE DE SOM ATIVO NO HEADER DE CATEGORIA
+   PLAYING INDICATOR
    ============================================================ */
-#soundboard-app .sb-collapse-header .sb-cat-active-icon {
-    margin-left: 8px;
-    font-size: 13px;
-    color: #e53935;
-    text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 3px #000;
-    opacity: 1;
-    animation: sb-cat-icon-pulse 1.8s ease-in-out infinite;
-    vertical-align: middle;
+#soundboard-app .btn[uuid].sb-playing {
+  box-shadow: 0 0 0 2px var(--SB-pulse-strong) !important;
+  animation: sb-playing-pulse 2s infinite;
 }
 
-@keyframes sb-cat-icon-pulse {
-    0%, 100% { opacity: 0.9; }
-    50%       { opacity: 0.35; }
+#soundboard-app .btn[uuid].loop-active.sb-playing {
+  animation: none;
+  box-shadow: none !important;
+}
+
+/* ============================================================
+   CATEGORY ACTIVE ICON
+   ============================================================ */
+#soundboard-app .sb-collapse-header .sb-cat-active-icon {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--SB-cat-icon);
+  text-shadow: var(--SoundBoard-text-shadow);
+  opacity: 1;
+  animation: sb-cat-icon-pulse 1.8s ease-in-out infinite;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+#soundboard-app ::-webkit-scrollbar {
+  width: 8px;
+}
+
+#soundboard-app ::-webkit-scrollbar-track {
+  background: var(--SB-scroll-track);
+}
+
+#soundboard-app ::-webkit-scrollbar-thumb {
+  background: var(--SB-scroll-thumb);
+  border-radius: 4px;
+}
+
+#soundboard-app ::-webkit-scrollbar-thumb:hover {
+  background: var(--SB-scroll-hover);
+}
+
+#soundboard-app {
+  scrollbar-width: thin;
+  scrollbar-color: var(--SB-scroll-thumb) var(--SB-scroll-track);
+}
+
+/* ============================================================
+   THEME: NAVY + SAND
+   Deep Navy backgrounds — Ivory Sand text — Golden Sand accents
+   Navy palette: Deep #0c1824 / Ink #121f30 / Ocean #2a4060 / Steel #4a6a88
+   Sand palette: Rich #9a7840 / Golden #c8a060 / Light #e0c898 / Ivory #f2e8d8
+   ============================================================ */
+html[data-sb-theme="navy-sand"] {
+  /* ── Whetstone vars ── */
+  --SoundBoard-loop-bg-from: #1e3a5a;
+  --SoundBoard-loop-bg-to: #060e18;
+  --SoundBoard-loop-active-icon-color: #f2e8d8;
+  --SoundBoard-loop-text-color: #f2e8d8;
+  --SoundBoard-favorite-color: #ddb060;
+  --SoundBoard-text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  --SoundBoard-more-button-active-color: #c8a060;
+  --SoundBoard-more-button-inactive-color: rgba(0, 0, 0, 0);
+  --SoundBoard-more-button-hover-color: #f2e8d8;
+  --SoundBoard-extended-options-bg: rgba(6, 10, 18, 0.97);
+  --SoundBoard-extended-options-icon-color: #c8a060;
+  --SoundBoard-volume-text-color: #c8a060;
+  --SoundBoard-toolbar-color: #040810;
+  --SoundBoard-toolbar-btn-active-color: #1e3a5a;
+
+  /* ── Window / Layout ── */
+  --SB-app-bg: #0c1824;
+  --SB-app-border: 1px solid #1a2e44;
+  --SB-content-bg: #121f30;
+  --SB-window-title: #c8a060;
+  --SB-header-border: 2px solid #1a2e44;
+
+  /* ── Typography ── */
+  --SB-text-primary: #f2e8d8;
+  --SB-text-muted: #4a6a88;
+  --SB-text-secondary: #a8c0d8;
+  --SB-link-text: #c8a060;
+  --SB-link-hover: #f2e8d8;
+
+  /* ── Sound buttons — normal ── */
+  --SB-btn-bg: #0e1d2e;
+  --SB-btn-border: #1a2e44;
+  --SB-btn-text: #f2e8d8;
+  /* ── Sound buttons — hover ── */
+  /* Hover: bg ligeiramente mais azul + borda muda para sand dourada = contraste imediato */
+  --SB-btn-hover-bg: #1e3050;
+  --SB-btn-hover-text: #ffffff;
+  --SB-btn-hover-border: #c8a060;
+  /* ── Wildcard buttons ── */
+  --SB-btn-wc-bg: #091828;
+  --SB-btn-wc-border: #1a3a5a;
+  --SB-btn-wc-text: #7ab0d0;
+  --SB-btn-wc-hover-bg: #162840;
+  --SB-btn-wc-hover-text: #b0d4f0;
+  --SB-btn-wc-hover-border: #7ab0d0;
+
+  /* ── Loop animation ── */
+  --SB-loop-anim-from: #1e3a5a;
+  --SB-loop-anim-mid: #2a5080;
+  --SB-loop-active-bg: #1e3a5a;
+  --SB-loop-active-text: #f2e8d8;
+
+  /* ── More button ── */
+  --SB-more-bg: rgba(26, 46, 68, 0.25);
+  --SB-more-border: rgba(26, 46, 68, 0.4);
+  --SB-more-text: #4a6a88;
+
+  /* ── Toolbar buttons ── */
+  --SB-toolbar-btn-text: #4a6a88;
+  --SB-toolbar-btn-hover-text: #c8a060;
+  --SB-toolbar-btn-border: rgba(26, 46, 68, 0.5);
+
+  /* ── Stop All ── */
+  --SB-stop-all-bg: #2e0c0c;
+  --SB-stop-all-border: #4a1414;
+  --SB-stop-all-text: #f2e8d8;
+  --SB-stop-all-hover-bg: #4a1414;
+  --SB-stop-all-hover-border: #c8a060;
+
+  /* ── Stop individual ── */
+  --SB-stop-btn-bg: #2e0c0c;
+  --SB-stop-btn-text: #c8a060;
+  --SB-stop-btn-hover-bg: #4a1414;
+
+  /* ── Extended options ── */
+  --SB-ext-border: #1a2e44;
+
+  /* ── Playing pulse ── */
+  --SB-pulse-strong: rgba(200, 160, 96, 0.60);
+  --SB-pulse-faint: rgba(200, 160, 96, 0.20);
+
+  /* ── Category icon ── */
+  --SB-cat-icon: #c8a060;
+
+  /* ── Dark gradient ── */
+  --SB-dark-from: rgba(6, 10, 18, 1);
+  --SB-dark-mid: rgba(12, 20, 32, 1);
+
+  /* ── Scrollbar ── */
+  --SB-scroll-track: #0c1824;
+  --SB-scroll-thumb: #1a2e44;
+  --SB-scroll-hover: #c8a060;
+
+  /* ── Inputs ── */
+  --SB-input-bg: #0c1824;
+  --SB-input-border: #1a2e44;
+  --SB-input-text: #f2e8d8;
+  --SB-input-focus-border: #c8a060;
+
+  /* ── Badge ── */
+  --SB-badge-bg: #1a2e44;
+  --SB-badge-text: #f2e8d8;
+
+  /* ── List group ── */
+  --SB-list-bg: #0e1d2e;
+  --SB-list-border: #1a2e44;
+  --SB-list-text: #f2e8d8;
+  --SB-list-hover-bg: #1e3050;
+  --SB-list-hover-text: #ffffff;
+
+  /* ── Loop menu ── */
+  --SB-loop-menu-bg: #0c1824;
+  --SB-loop-menu-border: #1a2e44;
+  --SB-loop-menu-text: #c8a060;
+  --SB-loop-menu-hover-bg: #1e3050;
+  --SB-loop-menu-active-bg: #1e3050;
+  --SB-loop-menu-active-border: #c8a060;
+  --SB-loop-menu-active-text: #f2e8d8;
+  --SB-loop-input-bg: #0c1824;
+  --SB-loop-input-border: #1a2e44;
+  --SB-loop-input-text: #c8a060;
+
+  /* ── Range ── */
+  --SB-range-accent: #1e3a5a;
+
+  /* ── Warning ── */
+  --SB-warning-text: #e07060;
+}
+
+/* ============================================================
+   THEME: COFFEE
+   Espresso/Chocolate backgrounds — Ivory text — Caramel accents
+   Coffee palette: Espresso #150c04 / Chocolate #221208 / Coffee #3a1e0a
+                   Cognac #5a3018 / Caramel #a06030 / Camel #c07838 / Ivory #f5ead8
+   ============================================================ */
+html[data-sb-theme="coffee"] {
+  /* ── Whetstone vars ── */
+  --SoundBoard-loop-bg-from: #3a1e0a;
+  --SoundBoard-loop-bg-to: #0c0804;
+  --SoundBoard-loop-active-icon-color: #f5ead8;
+  --SoundBoard-loop-text-color: #f5ead8;
+  --SoundBoard-favorite-color: #d4a030;
+  --SoundBoard-text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  --SoundBoard-more-button-active-color: #c07838;
+  --SoundBoard-more-button-inactive-color: rgba(0, 0, 0, 0);
+  --SoundBoard-more-button-hover-color: #f5ead8;
+  --SoundBoard-extended-options-bg: rgba(12, 8, 4, 0.97);
+  --SoundBoard-extended-options-icon-color: #c07838;
+  --SoundBoard-volume-text-color: #c07838;
+  --SoundBoard-toolbar-color: #080402;
+  --SoundBoard-toolbar-btn-active-color: #3a1e0a;
+
+  /* ── Window / Layout ── */
+  --SB-app-bg: #150c04;
+  --SB-app-border: 1px solid #2e1808;
+  --SB-content-bg: #1e1008;
+  --SB-window-title: #c07838;
+  --SB-header-border: 2px solid #2e1808;
+
+  /* ── Typography ── */
+  /* Fundo: Espresso #150c04 (camada 1) — Texto: Ivory #f5ead8 (camada 10) = 9 camadas */
+  --SB-text-primary: #f5ead8;
+  --SB-text-muted: #6a4820;
+  --SB-text-secondary: #a07848;
+  --SB-link-text: #c07838;
+  --SB-link-hover: #f5ead8;
+
+  /* ── Sound buttons — normal ── */
+  --SB-btn-bg: #1e1008;
+  --SB-btn-border: #2e1808;
+  --SB-btn-text: #f5ead8;
+  /* ── Sound buttons — hover ── */
+  /* Hover: bg avança duas camadas + borda vira caramel = mudança sensível */
+  --SB-btn-hover-bg: #3a1e0a;
+  --SB-btn-hover-text: #ffffff;
+  --SB-btn-hover-border: #c07838;
+  /* ── Wildcard buttons ── */
+  --SB-btn-wc-bg: #160c04;
+  --SB-btn-wc-border: #3a2010;
+  --SB-btn-wc-text: #c89850;
+  --SB-btn-wc-hover-bg: #2a1408;
+  --SB-btn-wc-hover-text: #e8c070;
+  --SB-btn-wc-hover-border: #c89850;
+
+  /* ── Loop animation ── */
+  --SB-loop-anim-from: #3a1e0a;
+  --SB-loop-anim-mid: #5a3018;
+  --SB-loop-active-bg: #3a1e0a;
+  --SB-loop-active-text: #f5ead8;
+
+  /* ── More button ── */
+  --SB-more-bg: rgba(46, 24, 8, 0.30);
+  --SB-more-border: rgba(46, 24, 8, 0.45);
+  --SB-more-text: #6a4820;
+
+  /* ── Toolbar buttons ── */
+  --SB-toolbar-btn-text: #6a4820;
+  --SB-toolbar-btn-hover-text: #c07838;
+  --SB-toolbar-btn-border: rgba(46, 24, 8, 0.5);
+
+  /* ── Stop All ── */
+  --SB-stop-all-bg: #300a06;
+  --SB-stop-all-border: #4a1010;
+  --SB-stop-all-text: #f5ead8;
+  --SB-stop-all-hover-bg: #4a1010;
+  --SB-stop-all-hover-border: #c07838;
+
+  /* ── Stop individual ── */
+  --SB-stop-btn-bg: #300a06;
+  --SB-stop-btn-text: #c07838;
+  --SB-stop-btn-hover-bg: #4a1010;
+
+  /* ── Extended options ── */
+  --SB-ext-border: #2e1808;
+
+  /* ── Playing pulse ── */
+  --SB-pulse-strong: rgba(192, 120, 56, 0.60);
+  --SB-pulse-faint: rgba(192, 120, 56, 0.20);
+
+  /* ── Category icon ── */
+  --SB-cat-icon: #c07838;
+
+  /* ── Dark gradient ── */
+  --SB-dark-from: rgba(12, 8, 4, 1);
+  --SB-dark-mid: rgba(22, 14, 8, 1);
+
+  /* ── Scrollbar ── */
+  --SB-scroll-track: #150c04;
+  --SB-scroll-thumb: #2e1808;
+  --SB-scroll-hover: #c07838;
+
+  /* ── Inputs ── */
+  --SB-input-bg: #150c04;
+  --SB-input-border: #2e1808;
+  --SB-input-text: #f5ead8;
+  --SB-input-focus-border: #c07838;
+
+  /* ── Badge ── */
+  --SB-badge-bg: #2e1808;
+  --SB-badge-text: #f5ead8;
+
+  /* ── List group ── */
+  --SB-list-bg: #1e1008;
+  --SB-list-border: #2e1808;
+  --SB-list-text: #f5ead8;
+  --SB-list-hover-bg: #3a1e0a;
+  --SB-list-hover-text: #ffffff;
+
+  /* ── Loop menu ── */
+  --SB-loop-menu-bg: #150c04;
+  --SB-loop-menu-border: #2e1808;
+  --SB-loop-menu-text: #c07838;
+  --SB-loop-menu-hover-bg: #3a1e0a;
+  --SB-loop-menu-active-bg: #3a1e0a;
+  --SB-loop-menu-active-border: #c07838;
+  --SB-loop-menu-active-text: #f5ead8;
+  --SB-loop-input-bg: #150c04;
+  --SB-loop-input-border: #2e1808;
+  --SB-loop-input-text: #c07838;
+
+  /* ── Range ── */
+  --SB-range-accent: #3a1e0a;
+
+  /* ── Warning ── */
+  --SB-warning-text: #e07060;
+}
+
+/* ============================================================
+   THEME: MODERN
+   Warm charcoal with terracotta accents — rounded corners, 1px borders, no heavy gradients
+   WCAG AA contrast verified (4.5:1)
+   Palette: Charcoal #262624 / Warm Grey #30302e / Elevated #3a3937 / Deep #1f1e1d
+            Ivory #faf9f5 / Muted #e4e2d8 / Dim #b9b7ab / Faint #a09e94 / Bright #ffffff
+            Terracotta #d97757 / Dark Terracotta #c6613f / Hover #e08a6d
+            Soft Terracotta rgba(217,119,87,0.16) / Accent Text #f3b9a4
+            Primary Button #b5532f / Hover #a24a29
+   ============================================================ */
+html[data-sb-theme="modern"] {
+  /* ── Whetstone vars ── */
+  --SoundBoard-loop-bg-from: #3d3524;
+  --SoundBoard-loop-bg-to: #1f1e1d;
+  --SoundBoard-loop-active-icon-color: #6fcf97;
+  --SoundBoard-loop-text-color: #faf9f5;
+  --SoundBoard-favorite-color: #f3b9a4;
+  --SoundBoard-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --SoundBoard-more-button-active-color: #d97757;
+  --SoundBoard-more-button-inactive-color: rgba(0, 0, 0, 0);
+  --SoundBoard-more-button-hover-color: #e08a6d;
+  --SoundBoard-extended-options-bg: rgba(31, 30, 29, 0.97);
+  --SoundBoard-extended-options-icon-color: #f3b9a4;
+  --SoundBoard-volume-text-color: #f3b9a4;
+  --SoundBoard-toolbar-color: #1f1e1d;
+  --SoundBoard-toolbar-btn-active-color: #3d3524;
+
+  /* ── Window / Layout ── */
+  --SB-app-bg: #262624;
+  --SB-app-border: 1px solid #44423e;
+  --SB-content-bg: #30302e;
+  --SB-window-title: #f3b9a4;
+  --SB-header-border: 1px solid #44423e;
+
+  /* ── Typography ── */
+  --SB-text-primary: #faf9f5;
+  --SB-text-muted: #a09e94;
+  --SB-text-secondary: #e4e2d8;
+  --SB-link-text: #f3b9a4;
+  --SB-link-hover: #ffffff;
+
+  /* ── Sound buttons — normal ── */
+  --SB-btn-bg: #3a3937;
+  --SB-btn-border: #44423e;
+  --SB-btn-text: #faf9f5;
+  /* ── Sound buttons — hover ── */
+  --SB-btn-hover-bg: #44423e;
+  --SB-btn-hover-text: #ffffff;
+  --SB-btn-hover-border: #d97757;
+  /* ── Wildcard buttons ── */
+  --SB-btn-wc-bg: #2d3a3d;
+  --SB-btn-wc-border: #3a5a58;
+  --SB-btn-wc-text: #7aa7d9;
+  --SB-btn-wc-hover-bg: #354a4d;
+  --SB-btn-wc-hover-text: #a8c8e8;
+  --SB-btn-wc-hover-border: #7aa7d9;
+
+  /* ── Loop animation ── */
+  --SB-loop-anim-from: #3d3524;
+  --SB-loop-anim-mid: #5a4a35;
+  --SB-loop-active-bg: #3d3524;
+  --SB-loop-active-text: #faf9f5;
+
+  /* ── More button (three dots) ── */
+  --SB-more-bg: rgba(68, 66, 62, 0.25);
+  --SB-more-border: rgba(68, 66, 62, 0.4);
+  --SB-more-text: #a09e94;
+
+  /* ── Toolbar buttons ── */
+  --SB-toolbar-btn-text: #a09e94;
+  --SB-toolbar-btn-hover-text: #f3b9a4;
+  --SB-toolbar-btn-border: rgba(68, 66, 62, 0.5);
+
+  /* ── Stop All button ── */
+  --SB-stop-all-bg: #b4412f;
+  --SB-stop-all-border: #9c3626;
+  --SB-stop-all-text: #ffffff;
+  --SB-stop-all-hover-bg: #9c3626;
+  --SB-stop-all-hover-border: #d97757;
+
+  /* ── Stop individual button (small circle) ── */
+  --SB-stop-btn-bg: #b4412f;
+  --SB-stop-btn-text: #ffffff;
+  --SB-stop-btn-hover-bg: #9c3626;
+
+  /* ── Extended options overlay ── */
+  --SB-ext-border: #44423e;
+
+  /* ── Playing pulse animation ── */
+  --SB-pulse-strong: rgba(217, 119, 87, 0.55);
+  --SB-pulse-faint: rgba(217, 119, 87, 0.20);
+
+  /* ── Category active icon ── */
+  --SB-cat-icon: #6fcf97;
+
+  /* ── Dark gradient (category collapse headers) ── */
+  --SB-dark-from: rgba(31, 30, 29, 1);
+  --SB-dark-mid: rgba(58, 57, 55, 1);
+
+  /* ── Scrollbar ── */
+  --SB-scroll-track: #262624;
+  --SB-scroll-thumb: #44423e;
+  --SB-scroll-hover: #d97757;
+
+  /* ── Inputs ── */
+  --SB-input-bg: #30302e;
+  --SB-input-border: #44423e;
+  --SB-input-text: #faf9f5;
+  --SB-input-focus-border: #d97757;
+
+  /* ── Badge ── */
+  --SB-badge-bg: #44423e;
+  --SB-badge-text: #faf9f5;
+
+  /* ── List group items ── */
+  --SB-list-bg: #3a3937;
+  --SB-list-border: #44423e;
+  --SB-list-text: #faf9f5;
+  --SB-list-hover-bg: #44423e;
+  --SB-list-hover-text: #ffffff;
+
+  /* ── Loop menu dropdown ── */
+  --SB-loop-menu-bg: #262624;
+  --SB-loop-menu-border: #44423e;
+  --SB-loop-menu-text: #f3b9a4;
+  --SB-loop-menu-hover-bg: #3d3524;
+  --SB-loop-menu-active-bg: #3d3524;
+  --SB-loop-menu-active-border: #d97757;
+  --SB-loop-menu-active-text: #faf9f5;
+  --SB-loop-input-bg: #30302e;
+  --SB-loop-input-border: #44423e;
+  --SB-loop-input-text: #faf9f5;
+
+  /* ── Range slider ── */
+  --SB-range-accent: #d97757;
+
+  /* ── Warning ── */
+  --SB-warning-text: #e6b450;
+
+  /* ── Success / Error / Info (for potential future use) ── */
+  --SB-success: #6fcf97;
+  --SB-error: #f47f72;
+  --SB-info: #7aa7d9;
+
+  /* ── Focus ring ── */
+  --SB-focus-ring: 0 0 0 3px rgba(217, 119, 87, 0.30);
+
+  /* ── Disabled button ── */
+  --SB-btn-disabled-bg: #30302e;
+  --SB-btn-disabled-text: #8f8d83;
+
+  /* ── Input states ── */
+  --SB-input-modified-bg: #3d3524;
+  --SB-input-error-bg: #3f2623;
+  --SB-input-success-bg: #243a2d;
 }

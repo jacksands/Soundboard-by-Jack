@@ -8,16 +8,53 @@
 
 :root {
     --SoundBoard-loop-bg-from: #01701c;
+    /* Package manager theme vars */
+    --SB-pm-bg: transparent;
+    --SB-pm-text: inherit;
+    --SB-pm-muted: #444444;
+    --SB-pm-border: #888888;
+    --SB-pm-license-bg: #dddddd;
+    --SB-pm-active-bg: #00ff0033;
+    --SB-pm-shadow: black;
+}
+
+/* ── Navy + Sand ── */
+html[data-sb-theme="navy-sand"] {
+    --SB-pm-bg: #121f30;
+    --SB-pm-text: #f2e8d8;
+    --SB-pm-muted: #4a6a88;
+    --SB-pm-border: #1a2e44;
+    --SB-pm-license-bg: #1a2e44;
+    --SB-pm-active-bg: rgba(30, 58, 90, 0.5);
+    --SB-pm-shadow: rgba(0,0,0,0.6);
+}
+
+/* ── Coffee ── */
+html[data-sb-theme="coffee"] {
+    --SB-pm-bg: #1e1008;
+    --SB-pm-text: #f5ead8;
+    --SB-pm-muted: #6a4820;
+    --SB-pm-border: #2e1808;
+    --SB-pm-license-bg: #2e1808;
+    --SB-pm-active-bg: rgba(58, 30, 10, 0.5);
+    --SB-pm-shadow: rgba(0,0,0,0.6);
+}
+
+/* ── Styles ── */
+#soundboard-packagemanager-app .window-content {
+    background: var(--SB-pm-bg);
+    color: var(--SB-pm-text);
 }
 
 .soundboard-packman-container {
     flex: unset;
+    color: var(--SB-pm-text);
 }
 
 .soundboard-packman-container .no-packs {
     text-align: center;
-    color: #444444;
-    text-shadow: 0 0 3px white;
+    color: var(--SB-pm-muted);
+    text-shadow: none;
 }
 
 .soundboard-packman-container .author {
@@ -26,18 +63,19 @@
 
 #soundboard-packagemanager-app small {
     font-size: 14px;
-    color: #4b4a44;
+    color: var(--SB-pm-muted);
 }
 
 #soundboard-packagemanager-app p.license {
-    background: #dddddd;
+    background: var(--SB-pm-license-bg);
+    border-color: var(--SB-pm-border);
     width: fit-content;
     border-style: solid;
     border-radius: 8px;
     padding: 0 4px;
-    border-color: #888888;
     border-width: 2px;
     font-size: 12px;
+    color: var(--SB-pm-text);
 }
 
 .soundboard-packman-container .sbpackman-package {
@@ -55,17 +93,18 @@
     margin: 2px 0 !important;
     padding: 10px !important;
     opacity: 1 !important;
-    background: #00ff0033 !important;
+    background: var(--SB-pm-active-bg) !important;
 }
 
 .soundboard-packman-container .sbpackman-package:hover {
-    box-shadow: 0 0 5px 1px black !important;
+    box-shadow: 0 0 5px 1px var(--SB-pm-shadow) !important;
 }
 
 .soundboard-packman-container .sbpackman-package.active:hover {
-    box-shadow: inset 0 0 5px 1px black !important;
+    box-shadow: inset 0 0 5px 1px var(--SB-pm-shadow) !important;
 }
 
 .soundboard-packman-container a {
     cursor: help;
+    color: var(--SB-pm-text);
 }

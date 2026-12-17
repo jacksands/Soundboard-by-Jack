@@ -167,13 +167,15 @@ class SBAudioHelper {
     // STOP
     // ---------------------------------------------------------
     stop(soundObj) {
-        const toStop = this.activeSounds.filter(s => soundObj.src.includes(s.src));
+        const id = soundObj.identifyingPath;
+        const toStop = id
+            ? this.activeSounds.filter(s => s.identifyingPath === id)
+            : this.activeSounds.filter(s => soundObj.src?.includes(s.src));
         toStop.forEach(s => {
             this._callStop(s);
             this.removeActiveSound(s);
         });
 
-        const id = soundObj.identifyingPath;
         if (this.loopTimers.has(id)) {
             clearTimeout(this.loopTimers.get(id));
             this.loopTimers.delete(id);

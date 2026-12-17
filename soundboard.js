@@ -46,7 +46,7 @@ class SBPlayerDirectoryManager extends foundry.applications.api.ApplicationV2 {
     async _renderHTML(context, options) {
         const isGM = game.user.isGM;
         const playerRows = context.players.map(player => {
-            // S¨® GM pode editar qualquer campo, jogador s¨® pode editar o pr¨®prio
+            // Sï¿½ï¿½ GM pode editar qualquer campo, jogador sï¿½ï¿½ pode editar o prï¿½ï¿½prio
             const editable = isGM;
             return `
             <div style="margin-bottom: 12px; padding: 8px; border: 1px solid #999; border-radius: 4px; background: #2a2a2a;">
@@ -111,7 +111,7 @@ class SBPlayerDirectoryManager extends foundry.applications.api.ApplicationV2 {
         html?.querySelectorAll('.sb-player-picker-btn').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 const playerId = e.target.dataset.playerId;
-                // S¨® GM pode editar qualquer campo
+                // Sï¿½ï¿½ GM pode editar qualquer campo
                 if (!isGM) return;
                 const input = html.querySelector(`.player-directory-input[data-player-id="${playerId}"]`);
                 const current = input?.value || '';
@@ -131,7 +131,7 @@ class SBPlayerDirectoryManager extends foundry.applications.api.ApplicationV2 {
         html?.querySelectorAll('.sb-player-save-btn').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 const playerId = e.target.dataset.playerId;
-                // S¨® GM pode salvar qualquer campo
+                // Sï¿½ï¿½ GM pode salvar qualquer campo
                 if (!isGM) return;
                 const input = html.querySelector(`.player-directory-input[data-player-id="${playerId}"]`);
                 if (input) {
@@ -145,7 +145,7 @@ class SBPlayerDirectoryManager extends foundry.applications.api.ApplicationV2 {
         html?.querySelectorAll('.sb-player-clear-btn').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 const playerId = e.target.dataset.playerId;
-                // S¨® GM pode limpar
+                // Sï¿½ï¿½ GM pode limpar
                 if (!isGM) return;
                 await SBPlayerDirectoryManager.deleteDirectory(playerId);
                 await this.render(true);
@@ -225,7 +225,7 @@ class SoundBoard {
 
     static handlebarsHelpers = {
                 'is-playing': function(identifyingPath) {
-                    // Verifica se o som est¨¢ tocando
+                    // Verifica se o som estï¿½ï¿½ tocando
                     if (!window.SoundBoard || !Array.isArray(window.SoundBoard.currentlyPlayingSounds)) return false;
                     return window.SoundBoard.currentlyPlayingSounds.some(s => s && s.identifyingPath === identifyingPath);
                 },
@@ -248,8 +248,8 @@ class SoundBoard {
         }
     }
 
-    // Settings client-scope podem ser lidos/escritos por qualquer usu¨¢rio.
-    // Settings world-scope restricted s¨® o GM pode escrever (Foundry j¨¢ bloqueia).
+    // Settings client-scope podem ser lidos/escritos por qualquer usuï¿½ï¿½rio.
+    // Settings world-scope restricted sï¿½ï¿½ o GM pode escrever (Foundry jï¿½ï¿½ bloqueia).
     static setUserSetting(key, value) {
         game.settings.set('Soundboard-by-Jack', key, value);
     }
@@ -259,7 +259,7 @@ class SoundBoard {
     }
 
     static async openSoundBoard() {
-        // S¨® permite abrir se for GM ou se a op??o permitir
+        // Sï¿½ï¿½ permite abrir se for GM ou se a op??o permitir
         const allowPlayers = game.settings.get('Soundboard-by-Jack', 'allowPlayerSoundBoard');
         if (!game.user.isGM && !allowPlayers) {
             ui.notifications.warn('SoundBoard: The GM has disabled the Player SoundBoard.');
@@ -276,7 +276,7 @@ class SoundBoard {
                         playerId: game.userId
                     });
                 }
-                // Abre assim mesmo ¡ª o painel vai se atualizar automaticamente ao receber os sons
+                // Abre assim mesmo ï¿½ï¿½ o painel vai se atualizar automaticamente ao receber os sons
             }
         }
         
@@ -294,7 +294,7 @@ class SoundBoard {
         Object.keys(SoundBoard.sounds).forEach(k => total += SoundBoard.sounds[k].length);
         console.log(`SoundBoard | Sons carregados: ${total}`);
         
-        // Garante que pode abrir m¨²ltiplas vezes
+        // Garante que pode abrir mï¿½ï¿½ltiplas vezes
         if (SoundBoard.openedBoard && SoundBoard.openedBoard.rendered) {
             SoundBoard.openedBoard.close();
         }
@@ -358,7 +358,7 @@ class SoundBoard {
             game.settings.set('Soundboard-by-Jack', 'soundboardServerVolume', volumePercentage);
         }
         // Non-GM: volume stored in moduleGeneralVolume (client-scope) and used
-        // in PLAYER_PLAY_REQUEST payload ¡ª does not affect other clients.
+        // in PLAYER_PLAY_REQUEST payload ï¿½ï¿½ does not affect other clients.
     }
 
     static updateVolumeForSound(volumePercentage, identifyingPath) {
@@ -378,7 +378,7 @@ class SoundBoard {
     }
 
     static getVolume() {
-        // Usa o novo setting client-side para volume geral do m¨®dulo
+        // Usa o novo setting client-side para volume geral do mï¿½ï¿½dulo
         return (game.settings.get('Soundboard-by-Jack', 'moduleGeneralVolume') || 90) / 100;
     }
 
@@ -420,11 +420,11 @@ class SoundBoard {
         if (!sound) return;
 
         // ---------------------------------------------------------------
-        // JOGADOR (n?o GM): n?o toca localmente ¡ª pede ao GM tocar globalmente
+        // JOGADOR (n?o GM): n?o toca localmente ï¿½ï¿½ pede ao GM tocar globalmente
         // ---------------------------------------------------------------
         if (!game.user.isGM) {
             if (push) {
-                // Resolve qual arquivo tocar (suporte a wildcard/m¨²ltiplos src)
+                // Resolve qual arquivo tocar (suporte a wildcard/mï¿½ï¿½ltiplos src)
                 let soundIndex = Math.floor(Math.random() * sound.src.length);
                 if (sound.lastPlayedIndex >= 0 && sound.src.length > 1 && sound.lastPlayedIndex === soundIndex) {
                     if (++soundIndex > sound.src.length - 1) soundIndex = 0;
@@ -477,7 +477,7 @@ class SoundBoard {
             detune,
             loop
         };
-        // Adiciona ¨¤ lista de sons tocando e atualiza indicador visual
+        // Adiciona ï¿½ï¿½ lista de sons tocando e atualiza indicador visual
         if (!SoundBoard.currentlyPlayingSounds.some(s => s && s.identifyingPath === sound.identifyingPath)) {
             SoundBoard.currentlyPlayingSounds.push(sound);
         }
@@ -726,8 +726,8 @@ class SoundBoard {
     }
 
     /**
-     * Aplica/remove loop-active no DOM e expande a categoria se necess¨¢rio.
-     * Funciona mesmo quando o board est¨¢ fechado (idempotente).
+     * Aplica/remove loop-active no DOM e expande a categoria se necessï¿½ï¿½rio.
+     * Funciona mesmo quando o board estï¿½ï¿½ fechado (idempotente).
      */
     static _applyLoopActiveDOM(identifyingPath, active) {
         const escaped = CSS.escape(identifyingPath);
@@ -744,7 +744,7 @@ class SoundBoard {
     }
 
     /**
-     * Varre todos os headers de categoria e atualiza o ¨ªcone de som ativo.
+     * Varre todos os headers de categoria e atualiza o ï¿½ï¿½cone de som ativo.
      */
     static _updateCategoryHeaderIcons() {
         document.querySelectorAll('#soundboard-app #soundboard-filterable .sb-collapse-header').forEach(header => {
@@ -766,7 +766,7 @@ class SoundBoard {
     }
 
     /**
-     * Reaplica loop-active e sb-playing ap¨®s o board ser renderizado/aberto.
+     * Reaplica loop-active e sb-playing apï¿½ï¿½s o board ser renderizado/aberto.
      */
     static restoreActiveStates() {
         const allSounds = {...SoundBoard.sounds, ...SoundBoard.bundledSounds};
@@ -784,7 +784,7 @@ class SoundBoard {
         sound.loop = false;
 
         if (!game.user.isGM) {
-            // Jogador: para ¨¢udio local e pede ao GM para cancelar o loop dele
+            // Jogador: para ï¿½ï¿½udio local e pede ao GM para cancelar o loop dele
             SoundBoard.audioHelper.stop(sound);
             SoundBoard.socketHelper.sendData({
                 type: SBSocketHelper.SOCKETMESSAGETYPE.PLAYER_STOP_LOOP,
@@ -794,7 +794,7 @@ class SoundBoard {
             return;
         }
 
-        // GM: cancela loop local, para ¨¢udio e notifica todos os clientes
+        // GM: cancela loop local, para ï¿½ï¿½udio e notifica todos os clientes
         if (SoundBoard.playerLoopSounds?.[identifyingPath]) {
             delete SoundBoard.playerLoopSounds[identifyingPath];
         }
@@ -842,7 +842,7 @@ class SoundBoard {
 
     static stopSound(identifyingPath) {
         let sound = SoundBoard.getSoundFromIdentifyingPath(identifyingPath);
-        // Garante que o loop ¨¦ cancelado antes de parar o ¨¢udio
+        // Garante que o loop ï¿½ï¿½ cancelado antes de parar o ï¿½ï¿½udio
         sound.loop = false;
         // Limpa loop de jogador se existir
         if (SoundBoard.playerLoopSounds?.[identifyingPath]) {
@@ -881,7 +881,7 @@ class SoundBoard {
 
     /**
      * Atualiza o indicador visual de "tocando" (classe sb-playing) no bot?o do som.
-     * @param {string|null} identifyingPath ¡ª path do som, ou null para limpar todos
+     * @param {string|null} identifyingPath ï¿½ï¿½ path do som, ou null para limpar todos
      * @param {boolean} playing
      */
     static _updatePlayingIndicator(identifyingPath, playing) {
@@ -1044,7 +1044,7 @@ class SoundBoard {
             // GM always uses the world setting
             return game.settings.get('Soundboard-by-Jack', 'soundboardDirectory');
         } else {
-            // Player: s¨® pode usar o diret¨®rio definido pelo GM para ele, ou o padr?o do GM
+            // Player: sï¿½ï¿½ pode usar o diretï¿½ï¿½rio definido pelo GM para ele, ou o padr?o do GM
             const playerDirs = game.settings.get('Soundboard-by-Jack', 'soundboardPlayerDirectories') || {};
             if (playerDirs[game.user.id] && playerDirs[game.user.id].trim()) {
                 return playerDirs[game.user.id].trim();
@@ -1062,7 +1062,7 @@ class SoundBoard {
 
         // Get the correct directory for current user
         let soundboardDir = SoundBoard.getDirectoryForCurrentUser();
-        console.log('SoundBoard: Usando diret¨®rio', soundboardDir);
+        console.log('SoundBoard: Usando diretï¿½ï¿½rio', soundboardDir);
 
         SoundBoard.soundsError = false;
         SoundBoard.soundsLoaded = false;
@@ -1419,14 +1419,14 @@ class SoundBoard {
     /** Active player sounds: { playerId: {src, identifyingPath, playerName} } */
     static playerActiveSounds = {};
 
-    /** Muted player volumes: { playerId: previousVolume } ¡ª null means not muted */
+    /** Muted player volumes: { playerId: previousVolume } ï¿½ï¿½ null means not muted */
     static playerMuteStates = {};
 
     /** Get safe display name: user.name only, max 10 chars */
     static _playerDisplayName(playerId) {
         const user = game.users?.get(playerId);
         const name = user?.name ?? 'Player';
-        return name.length > 10 ? name.slice(0, 10) + '¡­' : name;
+        return name.length > 10 ? name.slice(0, 10) + 'ï¿½ï¿½' : name;
     }
 
     /** Toggle mute for a specific player. Also stops any sound currently playing from them. */
@@ -1549,7 +1549,7 @@ class SoundBoard {
     }
 
     static _registerSettings() {
-                        // Prefer¨ºncias do usu¨¢rio (client)
+                        // Preferï¿½ï¿½ncias do usuï¿½ï¿½rio (client)
                         game.settings.register('Soundboard-by-Jack', 'nameTruncation', {
                             name: 'Truncar nomes dos bot?es',
                             hint: 'Ativa/desativa truncamento de nomes dos bot?es de som.',
@@ -1568,14 +1568,14 @@ class SoundBoard {
                         });
                         game.settings.register('Soundboard-by-Jack', 'volumeToggle', {
                             name: 'Mostrar/ocultar controles de volume',
-                            hint: 'Ativa/desativa o bot?o de volume r¨¢pido.',
+                            hint: 'Ativa/desativa o bot?o de volume rï¿½ï¿½pido.',
                             scope: 'client',
                             config: false,
                             type: Boolean,
                             default: true
                         });
                         game.settings.register('Soundboard-by-Jack', 'moduleGeneralVolume', {
-                            name: 'Volume geral do m¨®dulo SoundBoard',
+                            name: 'Volume geral do mï¿½ï¿½dulo SoundBoard',
                             hint: 'Volume principal do SoundBoard (n?o afeta o volume global do Foundry).',
                             scope: 'client',
                             config: false,
@@ -1600,7 +1600,7 @@ class SoundBoard {
             restricted: true
         });
 
-        // Menu para gerenciar diret¨®rios dos players (apenas GM)
+        // Menu para gerenciar diretï¿½ï¿½rios dos players (apenas GM)
         game.settings.registerMenu('Soundboard-by-Jack', 'playerDirectoryManager', {
             name: 'Manage Player SoundBoard Directories',
             label: 'Player Directories',
@@ -1623,7 +1623,7 @@ class SoundBoard {
                 if (value.length <= 0) {
                     game.settings.set('Soundboard-by-Jack', 'soundboardDirectory', 'modules/Soundboard-by-Jack/exampleAudio');
                 }
-                // For?a refresh para garantir persist¨ºncia e recarregar sons
+                // For?a refresh para garantir persistï¿½ï¿½ncia e recarregar sons
                 window.location.reload();
             }
         });
@@ -1736,6 +1736,37 @@ class SoundBoard {
         game.settings.register('Soundboard-by-Jack', 'savedSoundscapes', {
             name: 'Saved Soundscapes', scope: 'world', config: false, restricted: true, type: Object, default: {}
         });
+
+        // Theme preference â€” per-user, per-browser (client scope)
+        game.settings.register('Soundboard-by-Jack', 'cssTheme', {
+            name: 'Color Theme',
+            hint: 'Visual color theme for the SoundBoard window. Each user can choose their own.',
+            scope: 'client',
+            config: true,
+            type: String,
+            choices: {
+                'navy-sand': 'Navy & Sand (Dark)',
+                'coffee':    'Coffee (Dark)',
+                'modern':    'Modern (Dark)',
+                'default':   'Classic (Light)'
+            },
+            default: 'navy-sand',
+            onChange: value => { SoundBoard._applyTheme(value); }
+        });
+    }
+
+    /**
+     * Apply the CSS theme by setting data-sb-theme on the <html> element.
+     * CSS variables defined on html[data-sb-theme="..."] override :root defaults.
+     * @param {string} [theme] - Theme key: 'navy-sand' | 'coffee' | 'modern' | 'default'
+     */
+    static _applyTheme(theme) {
+        const t = theme ?? game.settings.get('Soundboard-by-Jack', 'cssTheme') ?? 'navy-sand';
+        if (t === 'default') {
+            document.documentElement.removeAttribute('data-sb-theme');
+        } else {
+            document.documentElement.setAttribute('data-sb-theme', t);
+        }
     }
 
     static async onReady() {
@@ -1776,8 +1807,8 @@ class SoundBoard {
         }
     }
     
-    // Carregar sons de um diret¨®rio espec¨ªfico (sem alterar SoundBoard.sounds global).
-    // Espelha a l¨®gica do getSounds principal: browse n?o-recursivo, categoria por subdir.
+    // Carregar sons de um diretï¿½ï¿½rio especï¿½ï¿½fico (sem alterar SoundBoard.sounds global).
+    // Espelha a lï¿½ï¿½gica do getSounds principal: browse n?o-recursivo, categoria por subdir.
     static async loadSoundsFromDirectory(directory, source) {
         const sounds = {};
         const VALID_EXTS = ['.ogg', '.oga', '.mp3', '.wav', '.webm', '.opus', 'flac'];
@@ -1789,7 +1820,7 @@ class SoundBoard {
             const src = source || 'data';
 
             const topLevel = await foundry.applications.apps.FilePicker.implementation.browse(src, dir);
-            console.log(`SoundBoard: loadSoundsFromDirectory "${dir}" ¡ú ${topLevel.dirs.length} categorias, ${topLevel.files.length} arquivos no topo`);
+            console.log(`SoundBoard: loadSoundsFromDirectory "${dir}" ï¿½ï¿½ ${topLevel.dirs.length} categorias, ${topLevel.files.length} arquivos no topo`);
 
             for (const subDir of topLevel.dirs) {
                 const categoryName = this._formatName(subDir.split(/[/]+/).pop(), false);
@@ -1834,7 +1865,7 @@ class SoundBoard {
     }
     
     // Enviar sons de cada jogador para ele mesmo
-    // Sincronizar sons de um jogador espec¨ªfico (usado no ready e no userConnected)
+    // Sincronizar sons de um jogador especï¿½ï¿½fico (usado no ready e no userConnected)
     static async syncSoundsForPlayer(playerId) {
         if (!game.user.isGM) return;
         const player = game.users.get(playerId);
@@ -1850,12 +1881,12 @@ class SoundBoard {
             playerSounds = await SoundBoard.loadSoundsFromDirectory(playerDir, source);
             const totalSounds = Object.values(playerSounds).reduce((n, arr) => n + arr.length, 0);
             if (totalSounds === 0) {
-                console.warn(`SoundBoard: Diret¨®rio "${playerDir}" retornou 0 sons para ${player.name} ¡ª usando sons do GM como fallback.`);
+                console.warn(`SoundBoard: Diretï¿½ï¿½rio "${playerDir}" retornou 0 sons para ${player.name} ï¿½ï¿½ usando sons do GM como fallback.`);
                 playerSounds = SoundBoard.sounds;
             }
         } else {
-            // Sem diret¨®rio espec¨ªfico: usa os sons do GM como fallback
-            console.log(`SoundBoard: Sem diret¨®rio para ${player.name} ¡ª enviando sons do GM.`);
+            // Sem diretï¿½ï¿½rio especï¿½ï¿½fico: usa os sons do GM como fallback
+            console.log(`SoundBoard: Sem diretï¿½ï¿½rio para ${player.name} ï¿½ï¿½ enviando sons do GM.`);
             playerSounds = SoundBoard.sounds;
         }
 
@@ -1873,7 +1904,7 @@ class SoundBoard {
             if (player.isGM) continue;
             await SoundBoard.syncSoundsForPlayer(player.id);
         }
-        console.log('SoundBoard: Sincroniza??o de sons de jogadores conclu¨ªda');
+        console.log('SoundBoard: Sincroniza??o de sons de jogadores concluï¿½ï¿½da');
     }
 
     static addSoundBoard(controls) {
@@ -1891,20 +1922,29 @@ class SoundBoard {
         };
     }
 
-    static addCustomPlaylistElements(app, html) {
+    static addCustomPlaylistElements(app, html, context, options) {
         if (!game.user.isGM) return;
         // V14: html may be HTMLElement (ApplicationV2) or jQuery (AppV1 sidebar)
-        const el = html instanceof HTMLElement ? html : html[0];
+        const el = html instanceof HTMLElement ? html : (Array.isArray(html) ? html[0] : html?.[0]);
         if (!el) return;
-        if (app.options?.id === 'playlists' || app.id === 'playlists') {
-            const btn = document.createElement('button');
-            btn.innerHTML = `<i class='fas fa-border-all'></i> ${game.i18n.localize('SOUNDBOARD.button.openSoundboard')}`;
-            btn.addEventListener('click', SoundBoard.openSoundBoard);
-            const container = document.createElement('div');
-            container.className = 'header-actions action-buttons flexrow';
-            container.appendChild(btn);
-            el.querySelector('.directory-header')?.appendChild(container);
-        }
+        if (!(app.options?.id === 'playlists' || app.id === 'playlists' || app.tabName === 'playlists')) return;
+
+        const header = el.querySelector('.directory-header');
+        if (!header) return;
+
+        // Drop any launcher injected by a previous render. The hook fires again on
+        // partial re-renders while the old button may still be in the DOM; without
+        // this cleanup the buttons stack up.
+        header.querySelectorAll('.sb-playlist-launcher').forEach(node => node.remove());
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.innerHTML = `<i class='fas fa-border-all'></i> ${game.i18n.localize('SOUNDBOARD.button.openSoundboard')}`;
+        btn.addEventListener('click', SoundBoard.openSoundBoard);
+        const container = document.createElement('div');
+        container.className = 'header-actions action-buttons flexrow sb-playlist-launcher';
+        container.appendChild(btn);
+        header.appendChild(container);
     }
 }
 
@@ -1914,6 +1954,8 @@ Hooks.once('init', () => {
     // All settings registered here so Foundry maps them correctly
     // and shows Save Changes / requires reload prompts properly.
     SoundBoard._registerSettings();
+    // Apply theme immediately so the window opens already themed.
+    SoundBoard._applyTheme(game.settings.get('Soundboard-by-Jack', 'cssTheme'));
 });
 
 Hooks.once('ready', SoundBoard.onReady);
@@ -1928,7 +1970,7 @@ Hooks.on('userConnected', (user, connected) => {
     SoundBoard._updatePlayerSoundIndicator();
     if (!connected) return;
     setTimeout(async () => {
-        console.log(`SoundBoard: Player ${user.name} connected ¡ª syncing sounds.`);
+        console.log(`SoundBoard: Player ${user.name} connected ï¿½ï¿½ syncing sounds.`);
         await SoundBoard.syncSoundsForPlayer(user.id);
     }, 2000);
 });
@@ -1939,7 +1981,7 @@ Hooks.on('renderSettingsConfig', (app, element) => {
     const el = element instanceof HTMLElement ? element : element[0];
     if (!el) return;
 
-    // V14: procura se??o/categoria do m¨®dulo e esconde tudo dela
+    // V14: procura se??o/categoria do mï¿½ï¿½dulo e esconde tudo dela
     // Tenta por data-module, data-setting-id, e text content do cabe?alho
     const selectors = [
         '[data-setting-id^="Soundboard-by-Jack."]',
@@ -1948,11 +1990,14 @@ Hooks.on('renderSettingsConfig', (app, element) => {
     ];
     selectors.forEach(sel => {
         el.querySelectorAll(sel).forEach(node => {
+            // Keep cssTheme visible for all users â€” it's a personal preference
+            const id = node.getAttribute('data-setting-id') ?? node.getAttribute('data-key') ?? node.getAttribute('name') ?? '';
+            if (id.includes('cssTheme')) return;
             (node.closest('.form-group') ?? node.closest('li') ?? node).remove();
         });
     });
 
-    // Esconde cabe?alhos de se??o do m¨®dulo (V14 usa <section data-category="...">)
+    // Esconde cabe?alhos de se??o do mï¿½ï¿½dulo (V14 usa <section data-category="...">)
     el.querySelectorAll('section[data-category], [data-module]').forEach(section => {
         const cat = section.dataset.category ?? section.dataset.module ?? '';
         if (cat.toLowerCase().includes('soundboard')) section.remove();
@@ -1962,7 +2007,7 @@ Hooks.on('renderSettingsConfig', (app, element) => {
     el.querySelectorAll('h2, h3, .settings-header').forEach(h => {
         if (/soundboard/i.test(h.textContent)) {
             let el2 = h;
-            // Remove o heading e todos os form-groups seguintes at¨¦ o pr¨®ximo heading
+            // Remove o heading e todos os form-groups seguintes atï¿½ï¿½ o prï¿½ï¿½ximo heading
             const toRemove = [el2];
             let next = el2.nextElementSibling;
             while (next && !next.matches('h2, h3, .settings-header')) {
